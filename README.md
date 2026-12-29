@@ -1,6 +1,10 @@
 # AeroTrack: Drone-Tracking Pan-Tilt Camera
 
-track_20261229_18best_0146-0201.mp4
+
+
+https://github.com/user-attachments/assets/9c4fd920-5066-45ca-bbf9-e08ce351e4f7
+
+
 
 AeroTrack is a 3D-printed camera turret that recognizes a quadcopter and turns to follow it. A custom-trained YOLO26n model finds the drone in live webcam video, and a feedback controller sends servo angles to an Arduino Uno. I was already building a drone, and this project combined two of my interests: control engineering and computer vision.
 
@@ -13,15 +17,15 @@ AeroTrack is a 3D-printed camera turret that recognizes a quadcopter and turns t
 
 Detection and tracking take about 30 ms per frame on an RTX 4060 Ti, or roughly 30 FPS.
 
-> **Status:** pan tracking works. The tilt angle is calculated and sent, but the Arduino program does not drive the tilt servo yet.
+> **Status:** pan tracking works. The tilt angle is calculated and sent, but the Arduino program does not drive the tilt servo (the 3d-printed servo horn gear wore off instantly).
 
 ## Hardware
 
 - 3D-printed turret, modified from the [MG996R Pan Tilt Camera Turret](https://www.printables.com/model/1770441-mg996r-pan-tilt-camera-turret)
 - Arduino Uno and USB webcam
 - Pan servo: Hitec HS-805BB+ (pin 9)
-- Tilt servo: Hitec HS-645MG (planned for pin 10)
-- Separate 6 V servo supply, sharing a common ground with the Arduino
+- Tilt servo: Hitec HS-645MG (pin 10)
+- Separate adjustable power supply, sharing a common ground with the Arduino
 
 ## Training
 
@@ -43,7 +47,7 @@ The pretrained YOLO26n model was fine-tuned for a single class, `drone`, in thre
 
 ## Running it
 
-Requires Python, an NVIDIA GPU with a CUDA build of PyTorch, and the Arduino connected over USB.
+Requires Python, an NVIDIA GPU with a CUDA build of PyTorch (CUDA can be disabled), and the Arduino connected over USB.
 
 ```bash
 pip install ultralytics opencv-python pyserial
@@ -54,7 +58,7 @@ Set `SERIAL_PORT` in `Track.py` to match your Arduino. Press `q` to quit. Each r
 
 ## Next steps
 
-- Drive the tilt servo from the Arduino
+- Replace the 3d-printed tilt-servo horn with more durable one
 - Measure the tracking error at different flight speeds and tune the gains
 - Add more drone-free images and close-ups of my own drone to the training data
 
