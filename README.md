@@ -21,11 +21,18 @@ Detection and tracking take about 30 ms per frame on an RTX 4060 Ti, or roughly 
 
 ## Hardware
 
+
+<img width="1021" height="1600" alt="WhatsApp Image 2026-12-29 at 19 26 43" src="https://github.com/user-attachments/assets/86b7b3a7-c1f9-49e9-8967-f7281783cbb8" />
+
+
 - 3D-printed turret, modified from the [MG996R Pan Tilt Camera Turret](https://www.printables.com/model/1770441-mg996r-pan-tilt-camera-turret)
 - Arduino Uno and USB webcam
 - Pan servo: Hitec HS-805BB+ (pin 9)
 - Tilt servo: Hitec HS-645MG (pin 10)
 - Separate adjustable power supply, sharing a common ground with the Arduino
+
+
+
 
 ## Training
 
