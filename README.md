@@ -1,6 +1,6 @@
 # AeroTrack: Drone-Tracking Pan-Tilt Camera
 
-PASTE_VIDEO_LINK_HERE
+track_20261229_18best_0146-0201.mp4
 
 AeroTrack is a 3D-printed camera turret that recognizes a quadcopter and turns to follow it. A custom-trained YOLO26n model finds the drone in live webcam video, and a feedback controller sends servo angles to an Arduino Uno. I was already building a drone, and this project combined two of my interests: control engineering and computer vision.
 
